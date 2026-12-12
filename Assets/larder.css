@@ -1,0 +1,53 @@
+.larder { max-width: 52rem; margin: 1.5rem auto; color: var(--foreground, inherit); overflow-wrap: anywhere; line-height: 1.5; }
+.larder * { box-sizing: border-box; min-width: 0; }
+.larder :is(h1,h2,h3,p,form,summary) { margin: 0; padding: 0; }
+.larder h1 { font-size: 1.6rem; font-weight: 700; }
+.larder h2 { font-size: 1.25rem; font-weight: 650; }
+.larder h3 { font-size: 1.1rem; font-weight: 650; }
+.larder :is(h1 i, [data-item] i) { color: var(--primary, #307b70); }
+.larder :is(p,small) { color: var(--muted-foreground, inherit); font-weight: 400; margin-block: .4rem; }
+.larder small { display: block; font-size: .86rem; }
+.larder :is(a,summary,button) { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; white-space: normal; }
+.larder :is(a,summary) { text-decoration: none; font-weight: 550; }
+.larder :is(a,summary):hover { text-decoration: underline; }
+.larder .lr-line, .larder .lr-week { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-block: .75rem; }
+.larder .lr-between { justify-content: space-between; }
+.larder nav { display: flex; gap: .25rem; padding: .25rem; background: var(--muted, #8882); border-radius: var(--radius,.65rem); margin: 1rem 0; }
+.larder nav a { flex: 1; justify-content: center; color: var(--muted-foreground,inherit); border-radius: var(--radius,.5rem); }
+.larder nav [aria-current] { background: var(--card, Canvas); color: var(--card-foreground, CanvasText); box-shadow: 0 1px 3px #0002; }
+.larder .lr-week { justify-content: center; gap: .5rem; font-size: 1.03rem; }
+.larder .lr-week a { justify-content: center; min-width: 44px; font-size: 1.6rem; }
+.larder .lr-week a:last-child:not([aria-label]) { font-size: .88rem; }
+.larder .lr-card, .larder .lr-project div { background: var(--card, Canvas); color: var(--card-foreground, CanvasText); border-radius: var(--radius,.7rem); border: 1px solid var(--border,#8887); padding: 1rem; }
+.larder .lr-project { position: relative; max-width: 52%; }
+.larder .lr-project div { position: absolute; z-index: 2; right: 0; display: grid; min-width: 12rem; box-shadow: 0 6px 20px #0002; }
+.larder .lr-primary { background: var(--primary,#23675a); color: var(--primary-foreground,white); border: none; border-radius: var(--radius,.5rem); padding: .6rem 1rem; font-weight: 600; }
+.larder .lr-days, .larder .lr-shop { padding: 0 1rem; }
+.larder :is([data-day],.lr-shop form) + * { border-top: 1px solid var(--border,#8886); }
+.larder [data-day] { display: grid; gap: .7rem; grid-template-columns: 5rem 1fr; padding: .45rem 0; }
+.larder [data-day] > div { display: flex; gap: .6rem; flex-wrap: wrap; }
+.larder [data-day] details { margin-left: auto; }
+.larder [data-day] details[open] { width: 100%; }
+.larder [data-day] form { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: .5rem; margin-bottom: .5rem; }
+.larder [data-day] form > * { margin: 0; width: 100%; min-height: 44px; }
+.larder time { line-height: 44px; font-weight: 600; }
+.larder [aria-current=date] time { color: var(--primary,#28745a); }
+.larder [data-cook] { align-items: flex-start; justify-content: center; flex-direction: column; font-weight: 650; font-size: 1.08rem; }
+.larder [data-cook] small { margin: 0; }
+.larder .lr-book, .larder .lr-cook { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); }
+.larder .lr-edit { margin-top: .8rem; }
+.larder .lr-edit label { display: block; font-weight: 600; margin-bottom: .9rem; }
+.larder .lr-edit :is(input,textarea) { display: block; width: 100%; min-height: 44px; font-size: 1rem; font-weight: 400; margin: .3rem 0; }
+.larder .lr-cook label, .larder .lr-shop [data-item] { width: 100%; min-height: 56px; padding: .6rem 0; display: flex; align-items: center; gap: .85rem; cursor: pointer; margin: 0; background: transparent; border: 0; box-shadow: none; text-align: left; color: inherit; font-size: 1.05rem; line-height: 1.5; }
+.larder .lr-shop [data-item]:hover { background: var(--muted,#8882); }
+.larder .lr-cook input, .larder [data-item] i { flex: none; width: 1.35rem; height: 1.35rem; font-size: 1.4rem; margin: 0; }
+.larder input:checked + span, .larder [aria-pressed=true] span { text-decoration: line-through; color: var(--muted-foreground,inherit); }
+.larder progress { width: 100%; height: .5rem; margin-bottom: 1rem; accent-color: var(--primary,#29745a); }
+.larder [role=alert] { border-left: .25rem solid var(--destructive,#b94437); padding: .6rem; color: inherit; }
+@media (max-width: 600px) {
+    .larder { margin: .7rem .4rem; }
+    .larder [data-day] { grid-template-columns: 4rem 1fr; }
+    .larder [data-day] > div { gap: .2rem; }
+    .larder [data-day] details { margin-left: 0; }
+    .larder .lr-week { gap: .15rem; }
+}
