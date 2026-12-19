@@ -3,6 +3,7 @@ namespace Kanboard\Plugin\Larder;
 
 use Kanboard\Core\Plugin\Base;
 use Kanboard\Plugin\Larder\Model\Larder;
+use Kanboard\Plugin\Larder\Model\McpTools;
 use Kanboard\Plugin\Larder\Model\Procedure;
 
 class Plugin extends Base
@@ -30,6 +31,12 @@ class Plugin extends Base
                 $this->hook->on('template:layout:'.$type, ['template' => 'plugins/Larder/Assets/larder.'.$type]);
             }
         }
+    }
+
+    /** Local handlers behind mcp-tools.json, called by McpServer when it is installed. */
+    public function getMcpHandlers(): array
+    {
+        return (new McpTools($this->container))->handlers();
     }
 
     public function getPluginName() { return 'Larder'; }

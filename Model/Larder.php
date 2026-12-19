@@ -107,7 +107,8 @@ final class Larder extends Base
         return compact('week','recipes','slots','task','closed','items','refresh','revision');
     }
 
-    public function change(int $project, string $week, int $revision, array $input): void
+    /** Returns the id of a saved recipe, and '' for any other change. */
+    public function change(int $project, string $week, int $revision, array $input): string
     {
         if (!$this->allowed($project, true)) {
             throw new DomainException('This project is read only.');
@@ -137,7 +138,7 @@ final class Larder extends Base
                     throw new DomainException('The plan changed. Reload and try again.');
                 }
             }
-            $this->apply($book, $project, $week, $input, $events);
+            $saved = $this->apply($book, $project, $week, $input, $events);
             if (!$check) {
                 $this->db->execute('UPDATE larder_books SET payload = ? WHERE project_id = ?', [json_encode($book, JSON_THROW_ON_ERROR), $project]);
             }
@@ -149,9 +150,10 @@ final class Larder extends Base
             throw $e;
         }
         $events->deliver();
+        return $saved;
     }
 
-    private function apply(array &$book, int $project, string $week, array $input, ShoppingEvents $events): void
+    private function apply(array &$book, int $project, string $week, array $input, ShoppingEvents $events): string
     {
         $plan = &$book['weeks'][$week];
         $recipes = &$book['recipes'];
@@ -171,7 +173,7 @@ final class Larder extends Base
                 $id = $id ?: bin2hex(random_bytes(8));
                 $recipes[$id] = compact('title','ingredients','steps');
                 $this->totals($recipes, [$id]);
-                return;
+                return $id;
             case 'plan':
                 $slot = $input['slot'] ?? '';
                 if (!preg_match('/^[0-6]-(breakfast|lunch|dinner)$/D', $slot)) {
@@ -183,7 +185,7 @@ final class Larder extends Base
                     $plan['slots'][$slot] = $id;
                     ksort($plan['slots']);
                 }
-                return;
+                return '';
             case 'generate':
             case 'check':
                 [$parent, $rows] = $this->shopping($project, $plan['task'], true);
@@ -197,13 +199,13 @@ final class Larder extends Base
                     }
                     $status = $input['done'] === '1' ? 2 : 0;
                     if ((int) $item['status'] === $status) {
-                        return;
+                        return '';
                     }
                     if ((int) $item['status'] === 1) {
                         $this->subtaskTimeTrackingModel->toggleTimer($item['id'], $item['user_id'], $status);
                     }
                     $this->must($events->subtasks()->update(['id' => $item['id'], 'status' => $status]));
-                    return;
+                    return '';
                 }
                 $desired = $this->totals($recipes, $plan['slots']);
                 if (!$parent) {
@@ -215,7 +217,7 @@ final class Larder extends Base
                     $this->must($plan['task']);
                 }
                 $this->reconcile($plan, $desired, $rows, $events->subtasks());
-                return;
+                return '';
             default:
                 throw new DomainException('Unknown change.');
         }

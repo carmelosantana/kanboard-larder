@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — Unreleased
 
+- Agents can read a week, its shopping list and recipes, save recipes, plan meals and build the list over MCP with `larder_read` and `larder_write`. Needs McpServer 0.7.0.
 - A second request that repeats installation now skips existing tables.
 
 ## 0.1.0 — 2026-12-13
